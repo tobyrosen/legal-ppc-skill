@@ -1,8 +1,10 @@
 import json
+import os
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from unittest.mock import patch
 
 import journal
 
@@ -36,6 +38,10 @@ class JournalTests(unittest.TestCase):
         }
         data.update(overrides)
         return data
+
+    def test_invalid_operator_timezone_uses_local_zone(self):
+        with patch.dict(os.environ, {"PPC_JOURNAL_TZ": "/not-an-iana-zone"}):
+            self.assertEqual(journal._operator_tz(), datetime.now().astimezone().tzinfo)
 
     def test_schema_happy_path(self):
         self.assertEqual(
