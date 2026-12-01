@@ -49,9 +49,7 @@ def looks_like_date_or_timestamp(digits: str) -> bool:
     if 1_000_000_000 <= n <= 2_000_000_000:  # unix epoch, ~2001-2033
         return True
     year, month, day = digits[0:4], digits[4:6], digits[6:8]
-    if 1990 <= int(year) <= 2035 and 1 <= int(month) <= 12 and 1 <= int(day) <= 31:
-        return True
-    return False
+    return 1990 <= int(year) <= 2035 and 1 <= int(month) <= 12 and 1 <= int(day) <= 31
 
 
 def tracked_files() -> list[Path]:

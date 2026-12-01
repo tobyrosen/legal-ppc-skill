@@ -15,11 +15,11 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone, tzinfo
+from collections.abc import Iterable
+from datetime import date, datetime, tzinfo
 from pathlib import Path
-from typing import Any, Iterable
-from zoneinfo import ZoneInfo
-
+from typing import Any, cast
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
@@ -45,12 +45,14 @@ def _operator_tz() -> tzinfo:
     """Operator timezone: PPC_JOURNAL_TZ (IANA name such as America/New_York),
     else the machine's local zone. Entry ids and 'today' are computed in it."""
     name = os.environ.get("PPC_JOURNAL_TZ")
-    if name:
-        try:
-            return ZoneInfo(name)
-        except Exception:  # noqa: BLE001
-            pass
-    return datetime.now().astimezone().tzinfo or timezone.utc
+    # astimezone() with no argument returns an aware datetime in the local zone.
+    local = cast(tzinfo, datetime.now().astimezone().tzinfo)
+    if not name:
+        return local
+    try:
+        return ZoneInfo(name)
+    except (OSError, ValueError, ZoneInfoNotFoundError):
+        return local
 
 
 LOCAL_TZ = _operator_tz()
