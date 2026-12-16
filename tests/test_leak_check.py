@@ -49,8 +49,7 @@ class LeakCheckTests(unittest.TestCase):
     def test_timestamp_fields_and_placeholders_pass(self):
         number = 1_700_123_456
         status, output = self.scan(
-            f'timestamp={number}\n{{"ts": "{number}"}}\n'
-            "1111111111 operator@example.com"
+            f'timestamp={number}\n{{"ts": "{number}"}}\n1111111111 operator@example.com'
         )
         self.assertEqual(status, 0)
         self.assertIn("CLEAN", output)

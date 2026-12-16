@@ -1,3 +1,4 @@
+# fleet-ci: allow-hosted
 name: Repository checks
 
 on:
