@@ -72,6 +72,16 @@ class JournalTests(unittest.TestCase):
         self.assertEqual(appended_one["id"], "example-family-law-20260701-01")
         self.assertEqual(appended_two["id"], "example-family-law-20260701-02")
 
+    def test_append_round_trips_unicode_line_separator_in_body(self):
+        slug = "example-family-law"
+        entry = self.entry(body="First observation.\u2028Second observation.")
+        appended = journal.append_entry(slug, entry)
+
+        records, errors = journal.read_journal(journal.journal_path(slug))
+
+        self.assertEqual(errors, [])
+        self.assertEqual(records, [(appended, 1)])
+
     def test_due_date_math_and_outcome_closure(self):
         decision = self.entry(
             type="decision",
