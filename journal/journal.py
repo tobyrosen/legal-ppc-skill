@@ -238,7 +238,8 @@ def read_journal(path: Path) -> tuple[list[tuple[dict[str, Any], int]], list[str
     if not path.exists():
         return records, [f"{path}: journal does not exist"]
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        with path.open(encoding="utf-8") as journal_file:
+            lines = journal_file.readlines()
     except OSError as exc:
         return records, [f"{path}: cannot read journal: {exc}"]
     for line_number, line in enumerate(lines, start=1):
