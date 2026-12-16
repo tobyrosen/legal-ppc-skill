@@ -160,4 +160,7 @@ No other practice area is in scope, and no other advertising platform is.
 
 ## License
 
-MIT
+[MIT](LICENSE) covers this project's original material. See
+[Google Ads API operational checks](references/google-api-ops.md) for the
+source of the queries copied from Google. Check the upstream terms before
+redistributing those queries.

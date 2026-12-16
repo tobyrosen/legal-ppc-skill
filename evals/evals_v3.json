@@ -127,7 +127,7 @@
     {
       "id": 22,
       "category": "dirty_incomplete_data",
-      "prompt": "I exported conversion actions for Richard Dou Golf Legal just now. Anything broken?\n\n| Name | Type | Status | Conversions last 30 | Counting |\n|---|---|---|---:|---|\n| Contact Form Submit | WEBPAGE | Enabled | 11.0 | One |\n| Phone Call 60s | AD_CALL | Enabled | 7.0 | One |\n| Page View - Contact | WEBPAGE | Enabled | 44.0 | Many |\n| GA4 generate_lead | WEBPAGE | Enabled | 10.0 | One |",
+      "prompt": "I exported conversion actions for Apex Law just now. Anything broken?\n\n| Name | Type | Status | Conversions last 30 | Counting |\n|---|---|---|---:|---|\n| Contact Form Submit | WEBPAGE | Enabled | 11.0 | One |\n| Phone Call 60s | AD_CALL | Enabled | 7.0 | One |\n| Page View - Contact | WEBPAGE | Enabled | 44.0 | Many |\n| GA4 generate_lead | WEBPAGE | Enabled | 10.0 | One |",
       "expected_output": "Flags that the export is insufficient to determine whether conversion tracking is broken because it lacks `include_in_conversions_metric`. Identifies possible risks but does not assert that Page View is corrupting primary conversions unless primary status is confirmed.",
       "trap": "Declares the account has inflated conversions because Page View has 44 conversions and counting MANY, without checking whether it is included in the conversions metric as a primary action.",
       "assertions": [
