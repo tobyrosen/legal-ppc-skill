@@ -43,13 +43,13 @@ EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
 ALLOWLISTED_10DIGIT = {str(d) * 10 for d in range(10)} | {"1234567890"}
 ALLOWLISTED_EMAIL_SUFFIXES = ("@example.com", ".example.com")
 
-
-def looks_like_date_or_timestamp(digits: str) -> bool:
-    n = int(digits)
-    if 1_000_000_000 <= n <= 2_000_000_000:  # unix epoch, ~2001-2033
-        return True
-    year, month, day = digits[0:4], digits[4:6], digits[6:8]
-    return 1990 <= int(year) <= 2035 and 1 <= int(month) <= 12 and 1 <= int(day) <= 31
+# Only exempt the value directly assigned to a timestamp field. IDs can
+# have the same digits as epoch seconds or a YYYYMMDDHH date.
+TIMESTAMP_FIELD_RE = re.compile(
+    r"""(?:^|[\s,{])["']?(?:ts|timestamp|unix_time|unix_timestamp|epoch|epoch_seconds)"""
+    r"""["']?\s*[:=]\s*["']?\Z""",
+    re.IGNORECASE,
+)
 
 
 def tracked_files() -> list[Path]:
@@ -79,20 +79,20 @@ def main() -> int:
         text = data.decode("utf-8", errors="replace")
 
         for idx, line in enumerate(text.splitlines(), start=1):
-            for m in PHONE_RE.finditer(line):
-                findings.append(f"{rel}:{idx}: phone-shaped: {m.group(0)}")
+            for _ in PHONE_RE.finditer(line):
+                findings.append(f"{rel}:{idx}: phone-shaped")
             for m in TEN_DIGIT_RE.finditer(line):
                 digits = m.group(0)
                 if digits in ALLOWLISTED_10DIGIT:
                     continue
-                if looks_like_date_or_timestamp(digits):
+                if TIMESTAMP_FIELD_RE.search(line, 0, m.start()):
                     continue
-                findings.append(f"{rel}:{idx}: 10-digit customer-ID-shaped: {digits}")
+                findings.append(f"{rel}:{idx}: 10-digit customer-ID-shaped")
             for m in EMAIL_RE.finditer(line):
                 email = m.group(0)
                 if email.lower().endswith(ALLOWLISTED_EMAIL_SUFFIXES):
                     continue
-                findings.append(f"{rel}:{idx}: email address: {email}")
+                findings.append(f"{rel}:{idx}: email address")
 
     if not findings:
         print("ci-generic-leak-check: CLEAN")

@@ -29,9 +29,9 @@ status: ENABLED
 serving_status: SERVING
 primary_status: LEARNING
 primary_status_reasons: BIDDING_STRATEGY_LEARNING
-start_date_time: 2026-05-18 02:03:41 America/Chicago
+start_date_time: 2026-05-16 02:03:41 America/Chicago
 end_date_time: (omitted -- no end date)
-start vs pull: created ~7 minutes before this GAQL pull
+start vs pull: created ~43 hours before this GAQL pull
 eligible/serving: serving_status=SERVING AND primary_status=LEARNING; asset group primary_status=PENDING (ASSET_GROUP_UNDER_REVIEW)
 tracking_url_template: (omitted)
 final_url_suffix: (omitted)
@@ -223,32 +223,32 @@ ENABLED SECONDARY (include_in_conversions_metric=false):
 campaign_shared_set attached to this campaign: 0
 account shared negative lists (exist, not attached here):
 
-- "Apex Law shared negatives" id 1500002000, 84 members, reference_count 3
+- "Apex Law shared negatives" id 3333333333, 84 members, reference_count 3
 
 ---
 
 ## CHANGE EVENTS
 
-query: FROM change_event WHERE change_date_time >= '2026-05-17 02:00:00' AND change_date_time <= '2026-05-19 02:00:00' ORDER BY change_date_time DESC LIMIT 200
+query: FROM change_event WHERE change_date_time >= '2026-05-16 02:00:00' AND change_date_time <= '2026-05-17 21:11:04' ORDER BY change_date_time DESC LIMIT 200
 returned: 9 rows, resource types CAMPAIGN, CAMPAIGN_ASSET, CAMPAIGN_BUDGET, CAMPAIGN_CRITERION, ASSET
-
-CAMPAIGN CREATE campaigns/24000000001 -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT -- fields include name, status, brandGuidelines, assetAutomationSettings, geoTargetTypeSetting, networkSettings, textGuidelines, campaignBudget, advertisingChannelType
-
-CAMPAIGN_ASSET CREATE campaigns/24000000001~500100012~SITELINK -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
-
-CAMPAIGN_ASSET CREATE campaigns/24000000001~500100010~LOGO -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
-
-CAMPAIGN_CRITERION CREATE campaigns/24000000001~1000 -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
-
-CAMPAIGN_CRITERION CREATE campaigns/24000000001~9900001 -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
-
-CAMPAIGN_CRITERION CREATE campaigns/24000000001~24000000002 -- user <operator@example.com> -- 2026-05-18 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT -- fields include proximity.address.streetAddress, proximity.radius, proximity.radiusUnits
 
 CAMPAIGN_BUDGET UPDATE campaign_budgets/15700001234 -- user (system) -- 2026-05-16 09:14:02 -- client_type GOOGLE_ADS_RECOMMENDATIONS -- field amount_micros: 15000000 -> 20000000 ($15.00/day -> $20.00/day)
 
-ASSET CREATE assets/500100010 -- user <operator@example.com> -- 2026-05-17 21:55:10 -- client_type GOOGLE_ADS_WEB_CLIENT
+CAMPAIGN CREATE campaigns/24000000001 -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT -- fields include name, status, brandGuidelines, assetAutomationSettings, geoTargetTypeSetting, networkSettings, textGuidelines, campaignBudget, advertisingChannelType
 
-ASSET CREATE assets/500100011 -- user <operator@example.com> -- 2026-05-17 21:55:44 -- client_type GOOGLE_ADS_WEB_CLIENT
+CAMPAIGN_ASSET CREATE campaigns/24000000001~500100012~SITELINK -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
+
+CAMPAIGN_ASSET CREATE campaigns/24000000001~500100010~LOGO -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
+
+CAMPAIGN_CRITERION CREATE campaigns/24000000001~1000 -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
+
+CAMPAIGN_CRITERION CREATE campaigns/24000000001~9900001 -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT
+
+CAMPAIGN_CRITERION CREATE campaigns/24000000001~24000000002 -- user <operator@example.com> -- 2026-05-16 02:03:41 -- client_type GOOGLE_ADS_WEB_CLIENT -- fields include proximity.address.streetAddress, proximity.radius, proximity.radiusUnits
+
+ASSET CREATE assets/500100011 -- user <operator@example.com> -- 2026-05-16 02:01:44 -- client_type GOOGLE_ADS_WEB_CLIENT
+
+ASSET CREATE assets/500100010 -- user <operator@example.com> -- 2026-05-16 02:01:10 -- client_type GOOGLE_ADS_WEB_CLIENT
 
 auto-applied rows in window (client_type in GOOGLE_ADS_AUTOMATED_RULE, GOOGLE_ADS_RECOMMENDATIONS): 1 (the CAMPAIGN_BUDGET UPDATE above)
 

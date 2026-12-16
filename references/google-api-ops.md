@@ -77,5 +77,3 @@ WHERE segments.date >= '{start_date}' AND segments.date <= '{end_date}'
 ```
 
 **Reading rule:** `search_budget_lost_impression_share` quantifies impressions lost to limited budget and `search_rank_lost_impression_share` quantifies impressions lost to low ad rank (bid or quality); convert the decimals per the Data rules unit bullet, report the split as data on where the lost impressions sit, and return the budget-or-bid decision to the operator.
-
-Lifted 2026-09-04 (BOSS, Toby tg-19491 #2) from the google/skills mining; source report `~/Cowork/Cowork-Assets/eval-outputs/starred-repos-2026-09-04/out-google-skills-mine.md`. Nothing merged; Google's skill is MCP-bound and ours stays tool-agnostic.
