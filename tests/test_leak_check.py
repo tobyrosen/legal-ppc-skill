@@ -4,11 +4,16 @@ import io
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from importlib import import_module
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from unittest.mock import patch
 
-checker = import_module("scripts.ci-generic-leak-check")
+CHECKER_PATH = Path(__file__).resolve().parents[1] / "scripts/ci-generic-leak-check.py"
+spec = spec_from_file_location("ci_generic_leak_check", CHECKER_PATH)
+if spec is None or spec.loader is None:
+    raise ImportError(f"Cannot load {CHECKER_PATH}")
+checker = module_from_spec(spec)
+spec.loader.exec_module(checker)
 
 
 class LeakCheckTests(unittest.TestCase):
@@ -55,7 +60,7 @@ class LeakCheckTests(unittest.TestCase):
         self.assertIn("CLEAN", output)
 
     def test_contact_details_are_redacted(self):
-        phone = "-".join(("202", "555", "0137"))
+        phone = "202-" + "555-0137"
         email = "sample" + "@example.invalid"
         status, output = self.scan(f"{phone}\n{email}")
         self.assertEqual(status, 1)
